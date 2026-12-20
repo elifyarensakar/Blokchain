@@ -1,3 +1,4 @@
+from backend.server.p2p import broadcast_tx
 from fastapi import APIRouter, HTTPException, Request
 
 from backend.server.schemas import TransactionSchema
@@ -17,7 +18,9 @@ def get_tx(txid: str, request: Request):
 @router.post("/tx")
 def submit_tx(tx: TransactionSchema, request: Request):
     chain = request.app.state.blockchain
-    chain.add_transaction(tx.model_dump())
+    tx_dict = tx.model_dump()
+    chain.add_transaction(tx_dict)
+    broadcast_tx(request.app.state.peers, tx_dict)
     return {"txid": tx.txid, "status": "pending"}
 
 
