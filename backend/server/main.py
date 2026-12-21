@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from backend.server.routes import blocks, mining, peers, proof, transactions
+from backend.server.routes import blocks, dev, mining, peers, proof, transactions
 from backend.core import Blockchain
 from backend.core.errors import BlockchainError
 from backend.server.routes import blocks
@@ -37,3 +37,4 @@ app.include_router(transactions.router)
 app.include_router(mining.router)
 app.include_router(proof.router)
 app.include_router(peers.router)
+app.include_router(dev.router)
